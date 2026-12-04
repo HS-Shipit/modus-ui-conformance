@@ -1,0 +1,33 @@
+---
+description: Modus design-language guardrails for any Modus / Modus-AI product UI work (dashboards, tabs, tables, key metrics, filters, section headers, charts, side chatbot/artifact panel). Use when building or fixing a Modus UI screen. Defer to the modus-ui-conformance skill for the full procedure.
+alwaysApply: false
+---
+
+# Modus UI conformance (summary)
+
+The full procedure lives in the `modus-ui-conformance` skill
+(`.cursor/skills/modus-ui-conformance/SKILL.md`, or `~/.cursor/skills/modus-ui-conformance/SKILL.md`
+when installed user-level). **Read that skill before building or changing a screen.** It also
+bundles the real component library in `reference-components/` next to it - read it, do not guess.
+
+Order is fixed: machine check, then read the whole component library, then the app shell
+(sidebar, header, tab content, artifact panel), then screens. Never build a screen before the
+shell is standing and verified.
+
+Non-negotiables, even when you only skim the skill:
+
+- Use the library component for every visual element. Never hand-roll one a component covers;
+  if none fits, say so and ask. Images give data and placement only, never colours or construction.
+- Section header: icon + blue title (`text-blue-700`), actions on the right, no subtext line.
+  Filters go in a row below the header. Never a native `<select>` or native date input.
+- Key metrics: the shared `KeyMetrics`/`StatCard`, values uncoloured. `BubbleTag` is always `size="sm"`.
+- Tables: `CustomTableView` with `showCSVExport={false}` and the export action in the section header.
+  Over about six columns use frozen columns with px `width` equal to `minWidth`.
+- Charts use the shared chart component, with absolute values printed above bars and dots.
+- Artifact panel roots must not claim height (no `h-full`, `flex-1`, `min-h-0`, `overflow-y-auto`).
+- No em or en dashes anywhere; use `-`. Currency is the symbol (`₹`), not `Rs.`.
+- All fixtures live in `hardcodedData/`, never inline in component files.
+- Surgical edits only: change what was asked, remove nothing adjacent.
+- Do not commit unprompted and never add AI attribution trailers (`Co-authored-by` etc.) to commits.
+- Verify with `tsc --noEmit`, a production build into a separate `--distDir`, and a 200 from the dev
+  server; say plainly what you could not see rendered.
